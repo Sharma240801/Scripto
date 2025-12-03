@@ -4,10 +4,14 @@ import { useGetTodosQuery } from "../redux/todoApi";
 import { useDispatch } from "react-redux";
 import { logout } from "../redux/userSlice";
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TodoListScreen() {
   const { data, isLoading, refetch } = useGetTodosQuery();
   const dispatch = useDispatch();
+  const inset = useSafeAreaInsets();
+
+  console.log('===========', data);
 
   const onLogout = async () => {
     await AsyncStorage.removeItem("user");
@@ -15,7 +19,7 @@ export default function TodoListScreen() {
   };
 
   return (
-    <View style={{ flex: 1, padding: 20 }}>
+    <View style={{ flex: 1, padding: 20, top: inset.top, bottom: inset.bottom }}>
       <TouchableOpacity style={styles.logout} onPress={onLogout}>
         <Text style={{ color: "#fff" }}>Logout</Text>
       </TouchableOpacity>
@@ -33,6 +37,7 @@ export default function TodoListScreen() {
               <Text>{item.todo}</Text>
             </View>
           )}
+          showsVerticalScrollIndicator={false}
         />
       )}
     </View>
